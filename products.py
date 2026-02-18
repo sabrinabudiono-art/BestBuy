@@ -12,9 +12,8 @@ class Product:
         self.quantity = int(quantity)
         self.active = True
 
-    def get_quantity(self):
+    def get_quantity(self) -> int:
         return self.quantity
-
 
     def set_quantity(self, quantity):
         if quantity <= 0:
@@ -25,37 +24,30 @@ class Product:
         if self.quantity == 0:
             self.deactivate()
 
-
-    def get_price(self):
+    def get_price(self) -> float:
         return self.price
 
-
-    def is_active(self):
+    def is_active(self) -> bool:
         return self.active
-
 
     def activate(self):
         self.active = True
 
-
     def deactivate(self):
         self.active = False
 
-
     def show(self):
-        print("Name: " + self.name)
-        print("Price: " + str(self.price))
-        print("Quantity: " + str(self.quantity))
+        return f"{self.name}, Price: ${str(self.price)}, Quantity: {str(self.quantity)}"
 
     def buy(self, quantity):
         if not self.active:
-            raise Exception("Product is not active.")
+            print("Product is not active.")
 
         if quantity <= 0:
-            raise ValueError("Quantity must be greater than zero.")
+            print("Quantity must be greater than zero.")
 
         if quantity > self.quantity:
-            raise Exception("Not enough items in stock.")
+            raise ValueError ("Not enough items in stock.")
 
         total_price = self.price * quantity
         self.quantity -= quantity

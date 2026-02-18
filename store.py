@@ -1,8 +1,9 @@
 from products import Product
 
+
 class Store:
 
-    def __init__(self, list_of_products = None):
+    def __init__(self, list_of_products=None):
         if list_of_products is None:
             self.list_of_products = []
         else:
@@ -29,6 +30,19 @@ class Store:
 
     def order(self, shopping_list) -> float:
         total_price = 0
+        product_totals = {}
+
+        for product, quantity in shopping_list:
+            if quantity <= 0:
+                raise ValueError("Quantity must be greater than 0.")
+            if product not in product_totals:
+                product_totals[product] = 0
+            product_totals[product] += quantity
+
+        for product, total_quantity in product_totals.items():
+            if total_quantity > product.get_quantity():
+                raise ValueError ("Error while making order! Quantity larger than what exists")
+
         for [product, quantity] in shopping_list:
-            total_price += product.get_price() * quantity
+            total_price += product.buy(quantity)
         return total_price
