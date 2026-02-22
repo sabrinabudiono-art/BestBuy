@@ -2,33 +2,47 @@ from products import Product
 
 
 class Store:
+    """
+    Represents a store that manages multiple products.
+    """
 
     def __init__(self, list_of_products=None):
+        """
+        Initialize a Store instance.
+        """
         if list_of_products is None:
             self.list_of_products = []
         else:
             self.list_of_products = list_of_products
 
     def add_product(self, product):
+        """
+        Add a product to the store.
+        """
         self.list_of_products.append(product)
 
     def remove_product(self, product):
+        """
+        Remove a product to the store.
+        """
         self.list_of_products.remove(product)
 
     def get_total_quantity(self) -> int:
-        total_quantity = 0
-        for product in self.list_of_products:
-            total_quantity += Product.get_quantity(product)
-        return total_quantity
+        """
+        Calculate the total quantity of all products in the store.
+        """
+        return sum(product.get_quantity() for product in self.list_of_products)
 
     def get_all_products(self) -> list[Product]:
-        active_product = []
-        for product in self.list_of_products:
-            if product.is_active():
-                active_product.append(product)
-        return active_product
+        """
+        Retrieve all active products in the store.
+        """
+        return [p for p in self.list_of_products if p.is_active()]
 
     def order(self, shopping_list) -> float:
+        """
+        Process a customer order and returns its total price.
+        """
         total_price = 0
         product_totals = {}
 

@@ -38,10 +38,14 @@ def start(store_object):
                         break
                     elif 1 <= int(product_choice_input) <= len(all_products):
                         selected_product = all_products[int(product_choice_input) - 1]
-                        amount_input = int(input("What amount do you want? "))
-                        product_amount_tuple = (selected_product, amount_input)
-                        shopping_list.append(product_amount_tuple)
-                        print("Product added to list!")
+                        try:
+                            amount_input = int(input("What amount do you want? "))
+                            product_amount_tuple = (selected_product, amount_input)
+                            shopping_list.append(product_amount_tuple)
+                            print("Product added to list!")
+                        except ValueError as e:
+                            print("Error!", e)
+
                 if len(shopping_list) > 0:
                     try:
                         order_made = store_object.order(shopping_list)
